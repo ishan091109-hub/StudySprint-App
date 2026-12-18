@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-atelier-bg: var(--atelier-bg);
+  --color-atelier-surface: var(--atelier-surface);
+  --color-atelier-surface-alt: var(--atelier-surface-alt);
+  --color-atelier-ink: var(--atelier-ink);
+  --color-atelier-muted: var(--atelier-muted);
+  --color-atelier-accent: var(--atelier-accent);
+  --color-atelier-accent-hover: var(--atelier-accent-hover);
+  --color-atelier-sage: var(--atelier-sage);
+  --color-atelier-border: var(--atelier-border);
+  --color-atelier-dark: var(--atelier-dark);
+  --color-atelier-dark-ink: var(--atelier-dark-ink);
+  --color-atelier-dark-muted: var(--atelier-dark-muted);
+}
+
+:root {
+  --atelier-bg: #EAE6DC;
+  --atelier-surface: #F4F1E9;
+  --atelier-surface-alt: #EFECE3;
+  --atelier-ink: #20221E;
+  --atelier-muted: #5C5C54;
+  --atelier-accent: #D66C42;
+  --atelier-accent-hover: #BF5A33;
+  --atelier-sage: #89917D;
+  --atelier-border: #C9C3B6;
+  --atelier-dark: #262923;
+  --atelier-dark-ink: #F4F1E9;
+  --atelier-dark-muted: #B6B2A6;
+}
+
+.dark {
+  --atelier-bg: #1B1D19;
+  --atelier-surface: #232620;
+  --atelier-surface-alt: #2B2F28;
+  --atelier-ink: #F2EFE7;
+  --atelier-muted: #A9A69B;
+  --atelier-accent: #E27A50;
+  --atelier-accent-hover: #EC8B63;
+  --atelier-sage: #9BA48E;
+  --atelier-border: #3B3F36;
+  --atelier-dark: #141612;
+  --atelier-dark-ink: #F4F1E9;
+  --atelier-dark-muted: #A4A195;
+}
+
+@layer base {
+  html {
+    background-color: var(--atelier-bg);
+    color: var(--atelier-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--atelier-bg);
+    color: var(--atelier-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--atelier-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-rule {
+  border-color: var(--atelier-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
