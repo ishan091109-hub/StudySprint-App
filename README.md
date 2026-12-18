@@ -1,172 +1,214 @@
-# StudySprint — The Study Atelier
+# StudySprint
 
 > *"Learning is a practice. Make every hour count."*
 
-**StudySprint — The Study Atelier** is a browser-based study tracker, analytical research journal, and smart revision ledger built for **IAIB 2026**. Designed around an editorial-brutalist and Japanese-inspired typographic system, StudySprint turns daily study sessions into clear rolling seven-day analytics, confidence diagnostics, and date-aware revision alerts—with zero accounts, zero backend servers, and zero external API dependencies.
+**StudySprint** (*The Study Atelier*) is a student-focused study tracking, planning, and self-reflection web application. Built as a calm, structured workspace in the browser, it helps students record daily study sessions, monitor subject balance and confidence, track daily study streaks, stay on pace with weekly hour targets, and spot neglected topics before exam time.
 
 ---
 
-## 1. Problem Being Solved
+## Table of Contents
 
-Students frequently log hours inconsistently, over-invest in comfortable subjects, and lose sight of neglected topics until just before exams. Generic timers and spreadsheets either obscure confidence gaps or require cloud accounts and complex setup.
-
-StudySprint solves this by combining:
-- **Frictionless local session logging** with strict input validation (rejecting impossible/future dates, blank fields, and zero/negative durations).
-- **Accurate rolling 7-day analytics** (today plus the previous six local calendar days) rather than rigid Monday–Sunday resets.
-- **Confidence-weighted weakness detection** so students immediately see which subject needs active recall, not just which took the fewest minutes.
-- **Dynamic, date-driven smart alerts** that surface subject inactivity (3+ calendar days since the last study date) and live weekly target pacing.
-- **Research-journal Study Insights** that translate raw logs into numbered, evidence-backed observations and study-time recommendations.
-
----
-
-## 2. Application Features
-
-### Core Mandatory Features (F1 – F6)
-- **F1 — Add a Study Session (`Study Log`)**: Validated form for local Date, Subject (`Physics`, `Chemistry`, `Mathematics`, `English`, `Physical Education`, or `Other` with optional custom subject naming), Minutes studied (with quick presets), and Confidence rating (1–5). Includes inline error states, duplicate-submission prevention, and confirmation feedback.
-- **F2 — Saved History (`Study History`)**: Displays all saved sessions in newest-first order with readable dates, formatted durations, confidence ratings, and a clear empty state. Persists across page refreshes and browser restarts via LocalStorage.
-- **F3 — Edit & Delete**: Edit any existing session from Overview or History via a prefilled modal validated with identical rules, or delete with an accessible confirmation dialog. All dashboard totals, charts, weakest subject indicators, insights, and smart alerts recalculate immediately.
-- **F4 — Combined Filter & Search**: Simultaneously filter history by Subject (including custom subjects), inclusive Start Date, inclusive End Date, and Text Search, with a one-click Clear Filters button and no-results state. Filtered history totals are explicitly separated from overall rolling 7-day dashboard statistics.
-- **F5 — Weekly Goal & Dashboard (`Overview`)**: Configurable positive weekly study-hours target (editable inline on Overview or in Settings). Displays rolling 7-day total hours, weekly target, remaining hours (or surplus), recorded session count, responsive Bar/Donut subject allocation chart, weakest subject indicator (lowest 7-day average confidence), and visually capped 100% progress bar preserving exact calculated percentages.
-- **F6 — Smart Alerts**: Fully data-driven dynamic alerts recalculated on every change:
-  - *Subject Inactivity*: Computes exact calendar days since each subject's most recent study date and alerts when a subject has gone 3+ days without study, displaying the actual date. Unstarted core subjects are tracked separately without fabricating past dates.
-  - *Weekly Target Pacing*: Displays exact remaining hours needed to reach the rolling 7-day target, or a completion message when achieved/exceeded.
-  - *Low-Confidence Signal*: Highlights subjects averaging `<= 2.5 / 5.0` confidence over the past 7 days.
-
-### Differentiation Layer & Quality-of-Life
-- **Study Insights (`Study Insights`)**: Editorial research report featuring a 7-day daily consistency bar chart, subject confidence matrix, and five numbered data-backed findings (Subject Distribution, Neglected Subject Identification, Confidence Analysis, Weekly Consistency, and Study-Time Recommendations).
-- **Clearly Labeled Demo Data**: Seeds relative-dated fictional entries marked `DEMO DATA` on first launch so judges can evaluate every feature immediately, with one-click options in Settings to reload demo data, remove demo data while keeping personal records, export a JSON backup, or reset to an empty workspace.
-- **Dual Editorial Surfaces**: Warm Archival default palette (`#EAE6DC`, `#F4F1E9`, `#20221E`, `#D66C42`, `#89917D`, `#C9C3B6`, `#262923`) plus an optional Dark Atelier mode in Settings.
+1. [Problem & Purpose](#problem--purpose)
+2. [Features](#features)
+3. [Design & Visual Identity](#design--visual-identity)
+4. [Technology Stack](#technology-stack)
+5. [Getting Started](#getting-started)
+6. [Data & Privacy](#data--privacy)
+7. [Project Structure](#project-structure)
+8. [Deployment](#deployment)
+9. [Screenshots](#screenshots)
+10. [Credits](#credits)
 
 ---
 
-## 3. Screenshots
+## Problem & Purpose
 
-*Add captured screenshots of the running application before publishing:*
+Students often track study time inconsistently, spend extra hours on comfortable subjects while neglecting weaker ones, and struggle to turn raw study logs into clear revision decisions. Many existing tools either feel cluttered, require account sign-ups before logging a single session, or hide confidence gaps behind simple time totals.
 
-- `docs/screenshots/overview-desktop.png` — Overview dashboard with Weekly Study Index, Subject Allocation chart, Weakest Subject indicator, and Smart Alerts
-- `docs/screenshots/study-log.png` — Study Log entry form and live weekly standing panel
-- `docs/screenshots/study-history.png` — Study History ledger with combined subject, date range, and text search filters
-- `docs/screenshots/study-insights.png` — Study Insights research report and 7-day daily consistency chart
-- `docs/screenshots/mobile-view.png` — Mobile responsive layout at 360px–390px viewport width
+StudySprint addresses this by offering a distraction-free study ledger that combines:
 
----
-
-## 4. Technology Stack
-
-- **Framework**: React 19 + TypeScript
-- **Build Tool**: Vite 8
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with custom semantic editorial tokens
-- **Data Visualization**: Recharts
-- **Icons**: Lucide React
-- **Typography**: Playfair Display, DM Sans, IBM Plex Mono (loaded via Google Fonts with system fallbacks)
-- **Persistence**: Browser `localStorage` (versioned schema, zero backend or database required)
+- **Validated daily logging** with local calendar dates, durations, and 1–5 confidence ratings.
+- **Rolling 7-day progress tracking** (today plus the previous six local calendar days) so momentum is measured continuously rather than resetting abruptly every Monday.
+- **Confidence-weighted prioritization** to surface the subject with the lowest recent confidence alongside time distribution charts.
+- **Dynamic reminders and study streaks** calculated directly from the student's actual session history.
 
 ---
 
-## 5. Project Structure
+## Features
+
+| Area | Capabilities |
+| :--- | :--- |
+| **Study Session Logging** | Record sessions with local date, subject (`Physics`, `Chemistry`, `Mathematics`, `English`, `Physical Education`, or custom subject names via `Other`), duration in minutes (with quick presets), and confidence rating (`1`–`5`). Rejects blank inputs, non-positive durations, impossible calendar dates, and future dates. |
+| **Study History (Edit & Delete)** | View all saved sessions sorted newest-first with formatted dates, durations, and confidence levels. Edit any session in a validated modal or delete entries with confirmation; all dashboard metrics, streaks, insights, and alerts update immediately. |
+| **Search & Filtering** | Filter the study ledger simultaneously by subject, inclusive start date, inclusive end date, and text search, with a one-click filter reset and separate filtered totals that never distort overall 7-day statistics. |
+| **Weekly Goals & Progress** | Set and adjust a rolling 7-day weekly study-hour target (inline on Overview or in Settings). Track completed hours, progress percentage, remaining hours or surplus, and recent session counts. |
+| **Statistics, Charts & Insights** | Switch between horizontal bar and donut subject-allocation charts, review a 7-day daily consistency bar chart, inspect a subject confidence matrix, and read numbered observations with evidence in Study Insights. |
+| **Dynamic Reminders & Recommendations** | Receive data-driven Smart Alerts when a studied subject has been inactive for 3+ calendar days, when weekly study hours fall short of or meet the goal, or when a subject averages low confidence (`<= 2.5 / 5.0`), paired with tailored study-time recommendations. |
+| **Study Streaks & 7-Day Activity** | View **Current Streak** (consecutive local calendar days ending today) and **Longest Streak** across complete study history, alongside a **Last 7 Calendar Days** activity strip showing active vs. open/missed days. Multiple sessions on one day count as one active day; missing days break streaks; future dates are excluded; empty history shows zero streaks with a prompt to log a session. |
+| **LocalStorage Persistence** | Sessions, weekly goals, and UI preferences persist automatically across refreshes and browser restarts in `localStorage`. Includes clearly labeled `DEMO DATA` management (load sample records, clear demo records only, or reset workspace to empty). |
+| **JSON Export & Import** | Export a structured JSON backup of sessions, weekly goal, and preferences. Import backups with file validation preview, duplicate detection, settings-conflict choices, and either **Merge** (combine safely) or **Replace** (restore workspace) modes. |
+| **Responsive Interface** | Adapts cleanly across mobile and desktop viewports with a persistent desktop sidebar, compact mobile header, and 5-section mobile bottom navigation bar, plus Light (*Warm Archival*) and Dark (*Dark Atelier*) themes. |
+
+---
+
+## Design & Visual Identity
+
+StudySprint uses an **Editorial Brutalism / Research Lab** aesthetic inspired by academic print ledgers and minimalist studio notebooks:
+
+- **Color Palette (Warm Archival Default)**:
+  - **Ivory Paper Canvas**: `#EAE6DC` background and `#F4F1E9` card surfaces for comfortable long-form reading.
+  - **Burnt-Orange Accent**: `#D66C42` for primary calls to action, active streak highlights, and progress bars.
+  - **Ink-Black Typography**: `#20221E` primary text paired with `#5C5C54` muted annotations, `#89917D` sage status accents, and `#C9C3B6` hairline rules.
+  - **Optional Dark Mode (*Dark Atelier*)**: `#1B1D19` / `#232620` dark surfaces with `#F2EFE7` ink and `#E27A50` terracotta accents.
+- **Typography**: `Playfair Display` for editorial headings and headline numbers, `DM Sans` for body copy and controls, and `IBM Plex Mono` (`tabular-nums`) for dates, durations, and analytical indices.
+- **Layout**: Asymmetric 12-column desktop grids, sharp hairline-bordered panels, accessible keyboard focus states, `prefers-reduced-motion` support, and single-column stacked cards with touch-friendly controls on mobile screens.
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **UI Framework** | React 19 + TypeScript | Component architecture and static type safety |
+| **Build Tool** | Vite 8 (`@vitejs/plugin-react`) | Fast development server and static production bundling |
+| **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) | Utility styling and CSS custom-property theme tokens |
+| **Charts** | Recharts | Responsive subject-allocation bar/donut charts and 7-day consistency chart |
+| **Icons** | Lucide React | Crisp, consistent interface icons |
+| **Typography** | Google Fonts | `Playfair Display`, `DM Sans`, and `IBM Plex Mono` |
+| **Persistence & I/O** | Browser Web APIs | `localStorage` persistence, `Date` local calendar arithmetic, `FileReader` & `Blob` JSON backup/restore |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (v20 or newer recommended)
+- **npm**
+
+### Local Installation & Development
+
+```bash
+# 1. Clone the repository
+git clone <your-repository-url>
+cd <repository-folder>
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the local development server (runs on http://localhost:3000)
+npm run dev
+```
+
+### Additional Scripts
+
+```bash
+# Type-check the TypeScript codebase
+npm run lint
+
+# Build the static production bundle into dist/
+npm run build
+
+# Preview the production build locally
+npm run preview
+```
+
+No environment variables, API keys, or external backend services are required to run StudySprint locally.
+
+---
+
+## Data & Privacy
+
+- **Browser-Local Storage**: All study sessions, goals, and display preferences are stored locally in your browser via `localStorage` under three schema-versioned keys:
+  - `studysprint:v1:sessions` — recorded study sessions (including demo vs. user entry flags)
+  - `studysprint:v1:goal` — rolling 7-day weekly study-hour target
+  - `studysprint:v1:preferences` — theme (`light` / `dark`) and preferred chart view (`bar` / `donut`)
+- **No Accounts Required**: Core study tracking, analytics, streaks, alerts, and JSON backup/restore operate entirely on the client without sign-ups, logins, or remote databases.
+- **Storage Boundaries**: Because data resides in your current browser's `localStorage`, records are not encrypted at rest and do not automatically sync across different browsers or devices. Use **Settings → Export & Restore** to download a JSON backup whenever you want to archive your history or move it to another device.
+
+---
+
+## Project Structure
 
 ```text
-├── index.html                        # Entry HTML, metadata, Google Fonts
-├── metadata.json                     # Application identity metadata
-├── package.json                      # Scripts and dependencies
-├── src/
-│   ├── main.tsx                      # React root mount
-│   ├── App.tsx                       # Root state orchestration and LocalStorage sync
-│   ├── index.css                     # Editorial color tokens, Tailwind v4 theme, dark mode, reduced-motion
-│   ├── types/
-│   │   └── study.ts                  # TypeScript models for sessions, metrics, alerts, insights, filters
-│   ├── utils/
-│   │   ├── dateUtils.ts              # Local-date-safe YYYY-MM-DD arithmetic, rolling 7-day window, DST-safe day diffs
-│   │   ├── validation.ts             # Session & weekly goal validation (blank, <=0, impossible & future dates)
-│   │   ├── storage.ts                # Versioned LocalStorage read/write with separate keys & corruption recovery
-│   │   ├── demoData.ts               # Relative-dated fictional DEMO DATA generator
-│   │   ├── calculations.ts           # Rolling 7-day metrics, subject stats, weakest subject, combined filtering
-│   │   ├── alerts.ts                 # Dynamic Smart Alerts engine (inactivity dates, weekly pacing, confidence)
-│   │   └── insights.ts               # Data-driven Study Insights report generator
-│   ├── components/
-│   │   ├── Layout.tsx                # Persistent desktop sidebar + compact mobile top/bottom navigation
-│   │   ├── AnimatedNumber.tsx        # Reduced-motion-safe tabular numeric counter
-│   │   ├── SessionForm.tsx           # Reusable validated form for F1 Create & F3 Edit
-│   │   ├── EditSessionModal.tsx      # Prefilled modal for editing existing sessions
-│   │   ├── ConfirmDialog.tsx         # Accessible modal confirmation dialog
-│   │   ├── SubjectChart.tsx          # Responsive Recharts Bar & Donut subject chart
-│   │   └── DailyConsistencyChart.tsx # Responsive Recharts 7-day daily cadence chart
-│   └── pages/
-│       ├── OverviewPage.tsx          # Main editorial dashboard
-│       ├── StudyLogPage.tsx          # Session entry workspace
-│       ├── StudyHistoryPage.tsx      # Complete searchable/filterable ledger (table + mobile cards)
-│       ├── StudyInsightsPage.tsx     # Research-report analytics & recommendations
-│       └── SettingsPage.tsx          # Weekly goal, theme, demo data controls, workspace reset, JSON export
+├── index.html                        # HTML entry point, meta tags, and Google Fonts
+├── metadata.json                     # App name and description metadata
+├── package.json                      # Project scripts and dependencies
+├── tsconfig.json                     # TypeScript compiler configuration
+├── vite.config.ts                    # Vite 8 + React + Tailwind v4 configuration
+└── src/
+    ├── main.tsx                      # React application mount
+    ├── App.tsx                       # Root state, streak/metric memoization, and LocalStorage sync
+    ├── index.css                     # Tailwind v4 theme variables, light/dark palettes, reduced motion
+    ├── types/
+    │   └── study.ts                  # TypeScript interfaces for sessions, streaks, metrics, alerts, backups
+    ├── utils/
+    │   ├── alerts.ts                 # Dynamic Smart Alerts engine (inactivity, goal pacing, confidence)
+    │   ├── backup.ts                 # JSON backup serialization, validation, and Merge/Replace restore
+    │   ├── calculations.ts           # Rolling 7-day metrics, subject stats, filters, and study streaks
+    │   ├── dateUtils.ts              # Local YYYY-MM-DD calendar utilities (DST-safe day differences)
+    │   ├── demoData.ts               # Relative-dated sample session generator marked as DEMO DATA
+    │   ├── insights.ts               # Data-backed Study Insights report and recommendation engine
+    │   ├── storage.ts                # Safe LocalStorage read/write helpers and atomic restore support
+    │   └── validation.ts             # Input validation for session forms and weekly study goals
+    ├── components/
+    │   ├── AnimatedNumber.tsx        # Tabular numeric counter honoring reduced-motion settings
+    │   ├── BackupRestorePanel.tsx    # JSON export, upload preview, and Merge/Replace import workflow
+    │   ├── ConfirmDialog.tsx         # Accessible confirmation modal for destructive actions
+    │   ├── DailyConsistencyChart.tsx # Recharts 7-day daily study time visualization
+    │   ├── EditSessionModal.tsx      # Prefilled modal for editing existing study sessions
+    │   ├── Layout.tsx                # Desktop sidebar navigation and mobile header/bottom bar
+    │   ├── SessionForm.tsx           # Shared validated form for adding and editing sessions
+    │   ├── StudyStreakCard.tsx       # Current streak, longest streak, and 7-day activity indicator
+    │   └── SubjectChart.tsx          # Responsive Recharts bar and donut subject breakdown chart
+    └── pages/
+        ├── OverviewPage.tsx          # Main dashboard (Weekly Index, Study Streak, Charts, Alerts, Ledger)
+        ├── StudyLogPage.tsx          # Dedicated session logging view with weekly context summary
+        ├── StudyHistoryPage.tsx      # Searchable and filterable study ledger (table & mobile cards)
+        ├── StudyInsightsPage.tsx     # Analytics report, consistency chart, and subject matrix
+        └── SettingsPage.tsx          # Goal target, appearance settings, backup/restore, demo/reset tools
 ```
 
 ---
 
-## 6. Local Setup Instructions
+## Deployment
 
-### Prerequisites
-- Node.js 20+ and npm
+StudySprint builds into a static client-side bundle (`dist/`), so it can be deployed to any static web hosting provider once you run the production build:
 
-### Install & Run
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Start the development server on http://localhost:3000
-npm run dev
-
-# 3. Type-check the codebase
-npm run lint
-
-# 4. Build for production
 npm run build
 ```
 
-No environment variables, API keys, database connections, or accounts are required.
+Upload or connect the repository to a static host such as **Vercel**, **Netlify**, **GitHub Pages**, or **Cloudflare Pages** with:
+
+- **Build command**: `npm run build`
+- **Output directory**: `dist`
+
+*(Verify the built output in your target hosting environment before sharing the public link.)*
 
 ---
 
-## 7. How LocalStorage Works
+## Screenshots
 
-StudySprint stores all data locally in the browser using three separate, schema-versioned LocalStorage keys:
+Add screenshots captured from your running application in a `docs/screenshots/` folder before finalizing your repository submission:
 
-| Key | Purpose |
-| :--- | :--- |
-| `studysprint:v1:sessions` | Versioned JSON object holding all recorded `StudySession` records (`id`, `date`, `subject`, `minutes`, `confidence`, `createdAt`, `updatedAt`, `isDemo`). |
-| `studysprint:v1:goal` | Stored separately to persist the user's positive numeric `weeklyGoalHours` target and timestamp. |
-| `studysprint:v1:preferences` | Stored separately to persist UI preferences (`theme`: `light`/`dark`, `chartView`: `bar`/`donut`). |
-
-**Resilience & Privacy**:
-- Missing storage on first launch seeds clearly labeled `DEMO DATA` anchored to the user's current local calendar date.
-- Corrupted JSON or invalid numeric/date entries are sanitized or safely recovered without crashing or producing `NaN`/`Infinity`.
-- All `localStorage` calls are wrapped in `try/catch` blocks so the application continues functioning cleanly even in restricted private/incognito environments.
+| View | Planned Capture | Notes |
+| :--- | :--- | :--- |
+| **Overview Dashboard** | `[Add screenshot: Overview dashboard]` | Shows Weekly Study Index, Weakest Subject, Subject Chart, Smart Alerts, and Recent Ledger. |
+| **Study Streaks** | `[Add screenshot: Study streaks]` | Shows Current Streak, Longest Streak, and the Last 7 Calendar Days activity strip. |
+| **Study History** | `[Add screenshot: Study history]` | Shows multi-filter search bar (Subject, Date Range, Search), edit/delete actions, and filtered totals. |
+| **Study Insights** | `[Add screenshot: Study insights]` | Shows the 7-day consistency chart, subject confidence matrix, and numbered observations. |
+| **Mobile Interface** | `[Add screenshot: Mobile interface]` | Shows responsive mobile layout (`360px`–`390px`), compact header, and bottom navigation bar. |
 
 ---
 
-## 8. Testing Instructions
+## Credits
 
-Verify each mandatory requirement manually in both a normal browser window and a private/incognito window:
-
-1. **Add & Validate (F1)**: Open **Study Log**. Attempt to submit with blank minutes, `0` minutes, `-15` minutes, or a future date—confirm clear inline validation errors block submission. Submit a valid entry (including testing `Other` with a custom subject) and confirm the success banner appears and Overview updates immediately.
-2. **Persistence & Ordering (F2)**: Open **Study History**. Confirm entries are sorted newest-first with readable dates and durations. Refresh the page and reopen the tab—verify all entries and weekly goal persist.
-3. **Edit & Delete (F3)**: Click **Edit** on a session, change its subject, minutes, or confidence, and save—confirm Overview totals, Subject Chart, Weakest Subject, Insights, and Smart Alerts update immediately. Click **Delete**, confirm in the dialog, and verify all metrics recalculate (including deleting the last session of a subject).
-4. **Filter & Search (F4)**: In **Study History**, combine Subject filter, Start Date, End Date (confirm both endpoints are included), and Text Search. Verify filtered totals update while the **Overall 7-day dashboard total** remains unchanged. Test a query with no matches to verify the no-results state, then click **Clear Filters**.
-5. **Goal & Rolling 7-Day Window (F5)**: Change the weekly goal inline on **Overview** or in **Settings** (test both a goal higher than current hours and a goal lower than current hours to check goal-exceeded state where the bar caps at 100% while displaying the true percentage). Verify that sessions older than 6 days before today are excluded from the 7-day total.
-6. **Smart Alerts (F6)**: Confirm the Subject Inactivity alert references an actual subject and last study date (3+ days ago). Log a new session for that subject today and verify its inactivity alert disappears immediately. Verify the Weekly Target alert updates dynamically as hours change.
-7. **Responsive Layout**: Resize the viewport to `360px`, `768px`, and `1440px` and confirm zero horizontal overflow, readable Recharts tooltips/axes, and functional mobile navigation.
-
----
-
-## 9. Tools, Libraries & AI Disclosure
-
-In accordance with IAIB 2026 transparency requirements, the following tools and libraries were used to build this project:
-
-- **AI App Builder / Coding Assistant**: Google AI Studio Build (used for application architecture, TypeScript/React implementation, editorial UI design, and documentation).
-- **Core Libraries**:
-  - `react` & `react-dom` (UI rendering)
-  - `typescript` (static type safety)
-  - `vite` & `@vitejs/plugin-react` (build & dev server)
-  - `tailwindcss` & `@tailwindcss/vite` (utility-first styling & design tokens)
-  - `recharts` (responsive bar, donut, and daily consistency charts)
-  - `lucide-react` (accessible interface icons)
-- **Fonts**: Google Fonts (`Playfair Display`, `DM Sans`, `IBM Plex Mono`).
-- **Runtime APIs**: Standard Web APIs (`localStorage`, `Intl`/`Date`, `Blob` for local JSON export). No external AI or cloud APIs are called at runtime.
+- **Built With AI Assistance**: Google AI Studio Build was used to assist with application architecture, TypeScript/React implementation, UI styling, and documentation.
+- **Open-Source Libraries & Assets**:
+  - [React](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
+  - [Vite](https://vite.dev/)
+  - [Tailwind CSS](https://tailwindcss.com/)
+  - [Recharts](https://recharts.org/)
+  - [Lucide React](https://lucide.dev/)
+  - [Google Fonts](https://fonts.google.com/) (`Playfair Display`, `DM Sans`, `IBM Plex Mono`)
